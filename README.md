@@ -1,38 +1,30 @@
-<img src="./intro.svg" width="100%" alt="Varun Pednekar — AI/ML and software engineering, Mumbai. A pixel cat types on a laptop.">
+<img src="./intro.svg" width="100%" alt="Varun Pednekar · AI/ML and software engineering · Mumbai">
 
 <p align="center">
+  Final-year IT student at <strong>SFIT Mumbai</strong> · Open to <strong>AI/ML internships</strong><br>
   <a href="https://www.linkedin.com/in/varun-pednekar/">LinkedIn</a> &nbsp; · &nbsp;
-  <a href="mailto:pednekarvarun01@gmail.com">Email me</a> &nbsp; · &nbsp;
+  <a href="mailto:pednekarvarun01@gmail.com">Email</a> &nbsp; · &nbsp;
   <a href="https://github.com/Varun01p?tab=repositories">Repositories</a> &nbsp; · &nbsp;
   <a href="https://x.com/VarunPednekar2">X</a>
 </p>
 
-I'm a final-year **Information Technology** student at **St. Francis Institute of Technology, Mumbai**. I build AI applications in Python. My favourite part is making predictions easier to check, whether that means linking a recommendation to its source or plotting a ship’s predicted route against its actual track.
+<p align="center">
+  <img width="420" src="https://skillicons.dev/icons?i=py,sklearn,tensorflow,fastapi,flask,postgres,mysql,sqlite,ts,js,react,nextjs,tailwind,threejs,git,vscode&amp;perline=8" alt="Python, scikit-learn, TensorFlow, FastAPI, Flask, PostgreSQL, MySQL, SQLite, TypeScript, JavaScript, React, Next.js, Tailwind, Three.js, Git and VS Code">
+</p>
 
-**I'm looking for AI/ML internships** and open to collaborating on retrieval systems and developer tools.
-
-## Selected projects
-
-### InsightEngine
-I co-built a decision support platform that uses **six LangGraph agents** to analyse business questions and produce reports with sources. One challenge was keeping retail and electric vehicle research separate. I used distinct Qdrant collections for each domain and tracked sources in PostgreSQL.
-
-### Marine Traffic Monitoring
-I cleaned **7.16 million vessel tracking records** down to 704,000 usable observations. I trained a Random Forest to flag collision risk and an LSTM to predict vessel positions, with a **median position error of about 50 metres**. An interactive map shows predicted routes alongside recorded tracks.
-
-### Planora
-I built a **2D and 3D room planner** in Three.js where you can drag furniture into place, try different materials and track what the room will cost as you design it.
-
-## My toolkit
-
-<img src="./stack.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, SQL. AI and data: LangGraph, scikit-learn, Keras, Pandas. Web and APIs: FastAPI, Next.js, React, Flask. Storage and tools: Qdrant, PostgreSQL, Git, Jupyter.">
-
-## On my mind
-
-Could a tiny animated cat help you debug a binary search without giving away the solution? I'm exploring how a coding companion could spot a logic error in Python or Java and ask **one useful question** before suggesting a fix.
+<img src="./stack.svg" width="100%" alt="My toolkit for programming, AI, data, web development and APIs">
 
 <details>
-<summary>Find me beyond GitHub</summary>
+<summary><strong>Three projects in three lines</strong></summary>
 
-[YouTube](https://youtube.com/@VarunPednekar) · [Instagram](https://instagram.com/varun_pednekar) · [Twitch](https://twitch.tv/itzvarunn)
+- **InsightEngine** · Six AI agents turn business data into reports with sources.
+- **Marine Traffic** · Predicted ship positions with a median error of about 50 m.
+- **Planora** · Plan a room in 3D and track furniture costs as you go.
 
 </details>
+
+<p align="center">
+  <a href="https://github.com/Varun01p?tab=repositories"><img src="./languages.svg" width="410" alt="Most used languages in my public repositories"></a>
+</p>
+
+<img src="./snake.svg" width="100%" alt="A snake follows my GitHub contributions">
