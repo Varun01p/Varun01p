@@ -1,4 +1,4 @@
-<img src="./assets/intro.svg" width="100%" alt="Varun Pednekar — AI/ML and software engineering, Mumbai. A pixel cat types on a laptop.">
+<img src="./intro.svg" width="100%" alt="Varun Pednekar — AI/ML and software engineering, Mumbai. A pixel cat types on a laptop.">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/varun-pednekar/">LinkedIn</a> &nbsp; · &nbsp;
@@ -24,7 +24,7 @@ I built a **2D and 3D room planner** in Three.js where you can drag furniture in
 
 ## My toolkit
 
-<img src="./assets/stack.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, SQL. AI and data: LangGraph, scikit-learn, Keras, Pandas. Web and APIs: FastAPI, Next.js, React, Flask. Storage and tools: Qdrant, PostgreSQL, Git, Jupyter.">
+<img src="./stack.svg" width="100%" alt="Languages: Python, TypeScript, JavaScript, SQL. AI and data: LangGraph, scikit-learn, Keras, Pandas. Web and APIs: FastAPI, Next.js, React, Flask. Storage and tools: Qdrant, PostgreSQL, Git, Jupyter.">
 
 ## On my mind
 
