@@ -1,0 +1,77 @@
+name: Refresh profile graphics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 2 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+permissions:
+  contents: write
+concurrency: profile-graphics
+jobs:
+  graphics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Draw contribution snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            snake.svg?palette=github-dark&color_snake=#b7a3ff
+      - name: Draw language card
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          from collections import Counter
+          import os, json, subprocess, html
+          from pathlib import Path
+          owner = os.environ["GITHUB_REPOSITORY_OWNER"]
+          def fetch(path):
+              return json.loads(subprocess.check_output(["gh","api",path]))
+          counts = Counter()
+          page = 1
+          while True:
+              repos = fetch(f"users/{owner}/repos?type=owner&per_page=100&page={page}")
+              for repo in repos:
+                  if not repo["fork"] and not repo["private"] and repo["name"].lower()!=owner.lower():
+                      counts.update(fetch("repos/"+repo["full_name"]+"/languages"))
+              if len(repos)<100:
+                  break
+              page += 1
+          total = sum(counts.values())
+          rows = counts.most_common(6)
+          if len(counts)>6:
+              rows = rows[:5]+[("Other",total-sum(v for _,v in rows[:5]))]
+          colors = ["#76efd4","#b7a3ff","#ffb383","#80caff","#ff89ab","#ffe281"]
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 206" width="520" height="206"><rect width="520" height="206" rx="20" fill="#11172e"/><g font-family="Arial,sans-serif" fill="#e8edff"><text x="24" y="37" font-size="22" font-weight="bold" fill="#76efd4">Most used languages</text><text x="496" y="36" text-anchor="end" font-size="13" fill="#b7a3ff">PUBLIC · BYTES</text>']
+          offset = 24
+          for i,(label,value) in enumerate(rows):
+              w = 472*value/total
+              x,y = 30+244*(i%2),104+34*(i//2)
+              c = colors[i]
+              size = min(17,232/len(label))
+              svg.append(f'<rect x="{offset}" y="57" width="{w}" height="11" fill="{c}"/><circle cx="{x}" cy="{y-5}" r="5" fill="{c}"/><text x="{x+13}" y="{y}" font-size="{size}">{html.escape(label)}</text><text x="{x+220}" y="{y}" font-size="16" text-anchor="end" fill="{c}">{value/total:.1%}</text>')
+              offset += w
+          if not rows:
+              svg.append('<text x="24" y="110">No public language data yet</text>')
+          Path("languages.svg").write_text("".join(svg)+"</g></svg>")
+          PY
+      - name: Save only the two generated graphics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s snake.svg && test -s languages.svg || exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- languages.svg snake.svg
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh language card and contribution snake"
+          gh auth setup-git
+          git push origin HEAD:main
